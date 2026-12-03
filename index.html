@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>3er Round Fit | Clases de Boxeo en Lechería, Anzoátegui</title>
     <meta name="description" content="Clases de boxeo en Lechería, a minutos de Puerto La Cruz y Barcelona. Boxeo recreativo para principiantes, competitivo e infantil. Primera clase gratis. Certificados por la IBA y el WBC.">
@@ -42,7 +42,7 @@
     <link rel="preload" as="image" href="assets/hero-poster.jpg" fetchpriority="high">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="style.css?v=20261026e">
+    <link rel="stylesheet" href="style.css?v=20261203d">
 
     <!-- Feather Icons (versión fija) -->
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.2/feather.min.js"></script>
@@ -363,7 +363,6 @@
             <li><a href="#entrenadores" data-spy="entrenadores">El equipo</a></li>
             <li><a href="#horarios" data-spy="horarios">Horarios</a></li>
             <li><a href="#precios" data-spy="precios">Precios</a></li>
-            <li><a href="#galeria" data-spy="galeria">Acción</a></li>
         </ul>
 
         <div class="nav-actions">
@@ -384,7 +383,6 @@
             <a href="#entrenadores" class="menu-link" data-text="EL EQUIPO">EL EQUIPO</a>
             <a href="#horarios" class="menu-link" data-text="HORARIOS">HORARIOS</a>
             <a href="#precios" class="menu-link" data-text="PRECIOS">PRECIOS</a>
-            <a href="#galeria" class="menu-link" data-text="ACCIÓN">ACCIÓN</a>
             <a href="#preguntas" class="menu-link" data-text="PREGUNTAS">PREGUNTAS</a>
             <a data-cta="menu-movil" href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="menu-link" data-text="ÚNETE">ÚNETE</a>
         </nav>
@@ -417,10 +415,14 @@
     </header>
 
     <!-- Scrolling Marquee -->
-    <div class="marquee-wrapper">
-        <div class="marquee" aria-hidden="true">
-            <span>PORQUE AMAMOS EL BOXEO • TRX • FUERZA • VELOCIDAD • 3ER ROUND FIT • </span>
-            <span>PORQUE AMAMOS EL BOXEO • TRX • FUERZA • VELOCIDAD • 3ER ROUND FIT • </span>
+    <!-- .marquee-clip recorta la cinta inclinada: en iPhone con iOS < 16
+         overflow-x:clip no existe y la cinta ensanchaba la página. -->
+    <div class="marquee-clip">
+        <div class="marquee-wrapper">
+            <div class="marquee" aria-hidden="true">
+                <span>PORQUE AMAMOS EL BOXEO • TRX • FUERZA • VELOCIDAD • 3ER ROUND FIT • </span>
+                <span>PORQUE AMAMOS EL BOXEO • TRX • FUERZA • VELOCIDAD • 3ER ROUND FIT • </span>
+            </div>
         </div>
     </div>
 
@@ -787,29 +789,6 @@
         <p class="pricing-more">¿Dudas antes de inscribirte? <a href="#preguntas">Mira las preguntas frecuentes</a></p>
     </section>
 
-    <!-- Immersive Gallery -->
-    <section id="galeria" class="gallery">
-        <div class="gallery-header" data-scroll>
-            <h2 class="huge-text outline-text">ACCIÓN</h2>
-            <p>SÍGUENOS EN <a href="https://www.instagram.com/3erroundfit/?hl=es" target="_blank" rel="noopener" class="accent-link">@3ERROUNDFIT</a></p>
-        </div>
-
-        <div class="masonry-grid">
-            <div class="masonry-item item-large">
-                <img src="assets/galeria-ring.jpg" alt="Boxeador con casco protector entrenando en el ring" width="800" height="1200" loading="lazy" decoding="async">
-            </div>
-            <div class="masonry-item">
-                <img src="assets/galeria-sede.jpg" alt="Área de sacos y tienda dentro de la sede de 3er Round Fit" width="800" height="600" loading="lazy" decoding="async">
-            </div>
-            <div class="masonry-item">
-                <img src="assets/galeria-mural.jpg" alt="Murales de boxeadores en las paredes del gimnasio" width="800" height="600" loading="lazy" decoding="async">
-            </div>
-            <div class="masonry-item item-wide">
-                <img src="assets/galeria-accion.jpg" alt="Sesión de manoplas entre entrenador y atleta" width="1200" height="600" loading="lazy" decoding="async">
-            </div>
-        </div>
-    </section>
-
     <!-- ============================================================
          PREGUNTAS FRECUENTES — justo antes del pie: resuelven las dudas
             que frenan la inscripción en el momento de decidir.
@@ -908,6 +887,6 @@
     </a>
 
     <!-- Scripts -->
-    <script src="main.js?v=20261203a"></script>
+    <script src="main.js?v=20261203b"></script>
 </body>
 </html>

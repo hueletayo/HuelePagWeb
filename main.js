@@ -61,12 +61,32 @@ document.addEventListener('DOMContentLoaded', () => {
     const menuLinks = document.querySelectorAll('.menu-link');
 
     if (menuToggle && fullscreenMenu) {
+        // Bloqueo del scroll con el menú abierto. En iPhone (Safari) el
+        // overflow:hidden del body no impide desplazar la página de fondo
+        // con el dedo: hay que fijar el body y restaurar la posición.
+        let scrollGuardado = 0;
+        const bloquearScroll = (bloquear) => {
+            const b = document.body.style;
+            if (bloquear) {
+                scrollGuardado = window.scrollY;
+                b.position = 'fixed';
+                b.top = `-${scrollGuardado}px`;
+                b.left = '0';
+                b.right = '0';
+                b.overflow = 'hidden';
+            } else if (b.position === 'fixed') {
+                b.position = b.top = b.left = b.right = b.overflow = '';
+                // Sin animación: con scroll-behavior:smooth se vería el salto
+                window.scrollTo({ top: scrollGuardado, behavior: 'instant' });
+            }
+        };
+
         const setMenu = (open) => {
             menuToggle.classList.toggle('open', open);
             fullscreenMenu.classList.toggle('active', open);
             menuToggle.setAttribute('aria-expanded', String(open));
             menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-            document.body.style.overflow = open ? 'hidden' : '';
+            bloquearScroll(open);
 
             // inert saca el menú cerrado del foco y de los lectores de pantalla
             if (open) {
