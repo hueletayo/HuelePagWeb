@@ -263,6 +263,20 @@ document.addEventListener('DOMContentLoaded', () => {
         new IntersectionObserver(([e]) => { pieVisible = e.isIntersecting; pintarCta(); }).observe(pieEl);
     }
 
+    // --- Clics en WhatsApp y Llamar (Google Analytics) ---------------------
+    // Un evento por clic con el botón de origen (data-cta del enlace), para
+    // saber qué parte de la web trae más mensajes. En Analytics:
+    // Informes > Interacción > Eventos > whatsapp_click / llamada_click.
+    document.addEventListener('click', (e) => {
+        const enlace = e.target.closest('a[href*="wa.me/"], a[href^="tel:"]');
+        if (!enlace || typeof window.gtag !== 'function') return;
+        const evento = enlace.href.startsWith('tel:') ? 'llamada_click' : 'whatsapp_click';
+        window.gtag('event', evento, {
+            boton: enlace.dataset.cta || 'sin-nombre',
+            transport_type: 'beacon'
+        });
+    });
+
     // --- Navbar al hacer scroll -------------------------------------------
     const navbar = document.querySelector('.navbar');
     if (navbar) {

@@ -48,6 +48,25 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.2/feather.min.js"></script>
 
     <!--
+      Google Analytics 4 (cuenta "3er Round Fit", propiedad 3erroundfit.com).
+      Mide visitas y, desde main.js, cada clic en WhatsApp o Llamar con el
+      botón de origen (atributo data-cta de cada enlace).
+      Solo carga en el dominio publicado: en local no ensucia los datos.
+    -->
+    <script>
+        if (location.hostname === '3erroundfit.com') {
+            var ga = document.createElement('script');
+            ga.async = true;
+            ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-SW86YHY29D';
+            document.head.appendChild(ga);
+        }
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){ dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-SW86YHY29D');
+    </script>
+
+    <!--
       Datos estructurados para Google / Google Maps.
       Es lo que hace que aparezcas en búsquedas tipo "boxeo cerca de mí".
       Los horarios de apertura salen de la tabla de clases:
@@ -348,7 +367,7 @@
         </ul>
 
         <div class="nav-actions">
-            <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="nav-cta">Únete</a>
+            <a data-cta="nav" href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="nav-cta">Únete</a>
         </div>
 
         <!-- Hamburguesa: solo por debajo del breakpoint -->
@@ -367,7 +386,7 @@
             <a href="#precios" class="menu-link" data-text="PRECIOS">PRECIOS</a>
             <a href="#galeria" class="menu-link" data-text="ACCIÓN">ACCIÓN</a>
             <a href="#preguntas" class="menu-link" data-text="PREGUNTAS">PREGUNTAS</a>
-            <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="menu-link" data-text="ÚNETE">ÚNETE</a>
+            <a data-cta="menu-movil" href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="menu-link" data-text="ÚNETE">ÚNETE</a>
         </nav>
     </div>
 
@@ -385,7 +404,7 @@
             </h1>
             <p class="hero-badge">CERTIFICADOS <strong>IBA</strong> &amp; <strong>WBC</strong> <span class="accent">//</span> LECHERÍA, ANZOÁTEGUI</p>
             <div class="hero-actions">
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20agendar%20mi%20clase%20de%20prueba%20gratis%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="btn-brutal">
+                <a data-cta="hero" href="https://wa.me/584248328735?text=Hola!%20Quiero%20agendar%20mi%20clase%20de%20prueba%20gratis%20en%203er%20Round%20Fit." target="_blank" rel="noopener" class="btn-brutal">
                     <i data-feather="message-circle" aria-hidden="true"></i> CLASE DE PRUEBA GRATIS
                 </a>
                 <a href="#precios" class="hero-link">VER PRECIOS</a>
@@ -457,7 +476,7 @@
                         </div>
                     </div>
                 </div>
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20las%20clases%20y%20precios." target="_blank" rel="noopener" class="link-btn">EMPIEZA HOY <i data-feather="message-circle" aria-hidden="true"></i></a>
+                <a data-cta="filosofia" href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20las%20clases%20y%20precios." target="_blank" rel="noopener" class="link-btn">EMPIEZA HOY <i data-feather="message-circle" aria-hidden="true"></i></a>
             </div>
             <div class="philosophy-img">
                 <img src="assets/gym-esquina.jpg" alt="Daniel Núñez dando instrucciones en la esquina a un atleta de 3er Round Fit durante un combate" width="896" height="1195" loading="lazy" decoding="async">
@@ -696,7 +715,7 @@
 
             <div class="schedule-cta">
                 <p>¿No te cuadra ningún horario? Escríbenos y buscamos la forma.</p>
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20consultar%20los%20horarios%20de%20clase." target="_blank" rel="noopener" class="btn-brutal">
+                <a data-cta="horarios" href="https://wa.me/584248328735?text=Hola!%20Quiero%20consultar%20los%20horarios%20de%20clase." target="_blank" rel="noopener" class="btn-brutal">
                     <i data-feather="message-circle" aria-hidden="true"></i> CONSULTAR HORARIOS
                 </a>
             </div>
@@ -724,7 +743,7 @@
                     <li>Boxeo recreativo</li>
                     <li>Horarios de mañana y tarde</li>
                 </ul>
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%20el%20plan%20Amateur." target="_blank" rel="noopener" class="plan-cta">INSCRIBIRME</a>
+                <a data-cta="plan-amateur" href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%20el%20plan%20Amateur." target="_blank" rel="noopener" class="plan-cta">INSCRIBIRME</a>
             </article>
 
             <article class="plan plan--destacado">
@@ -738,7 +757,7 @@
                     <li>Sparring dirigido</li>
                     <li>Sábados especiales incluidos</li>
                 </ul>
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%20el%20plan%20PRO." target="_blank" rel="noopener" class="plan-cta">INSCRIBIRME</a>
+                <a data-cta="plan-pro" href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%20el%20plan%20PRO." target="_blank" rel="noopener" class="plan-cta">INSCRIBIRME</a>
             </article>
 
             <article class="plan">
@@ -750,7 +769,7 @@
                     <li>Desarrollo motor y disciplina</li>
                     <li>Clase de 3:00 PM</li>
                 </ul>
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%20el%20plan%20Infantil." target="_blank" rel="noopener" class="plan-cta">INSCRIBIRME</a>
+                <a data-cta="plan-infantil" href="https://wa.me/584248328735?text=Hola!%20Quiero%20inscribirme%20en%20el%20plan%20Infantil." target="_blank" rel="noopener" class="plan-cta">INSCRIBIRME</a>
             </article>
 
             <article class="plan">
@@ -762,7 +781,7 @@
                     <li>Plan a tu medida</li>
                     <li>Horario acordado</li>
                 </ul>
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20el%20plan%20personalizado." target="_blank" rel="noopener" class="plan-cta">CONSULTAR</a>
+                <a data-cta="plan-personalizado" href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20el%20plan%20personalizado." target="_blank" rel="noopener" class="plan-cta">CONSULTAR</a>
             </article>
         </div>
         <p class="pricing-more">¿Dudas antes de inscribirte? <a href="#preguntas">Mira las preguntas frecuentes</a></p>
@@ -806,7 +825,7 @@
             </div>
             <div class="faq-cta">
                 <p>¿No encuentras tu pregunta?</p>
-                <a href="https://wa.me/584248328735?text=Hola!%20Tengo%20una%20pregunta%20sobre%20las%20clases." target="_blank" rel="noopener" class="btn-outline">
+                <a data-cta="preguntas" href="https://wa.me/584248328735?text=Hola!%20Tengo%20una%20pregunta%20sobre%20las%20clases." target="_blank" rel="noopener" class="btn-outline">
                     <i data-feather="message-circle" aria-hidden="true"></i> PREGÚNTANOS POR WHATSAPP
                 </a>
             </div>
@@ -815,7 +834,7 @@
         <div class="faq-list">
             <details class="faq-item" open>
                 <summary>¿Hay clase de prueba?</summary>
-                <p>Sí, la primera clase es gratis. <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20agendar%20mi%20clase%20de%20prueba%20gratis%20en%203er%20Round%20Fit." target="_blank" rel="noopener">Escríbenos por WhatsApp al +58 424-832 87 35</a> y te la agendamos en el horario que mejor te quede.</p>
+                <p>Sí, la primera clase es gratis. <a data-cta="preguntas-prueba" href="https://wa.me/584248328735?text=Hola!%20Quiero%20agendar%20mi%20clase%20de%20prueba%20gratis%20en%203er%20Round%20Fit." target="_blank" rel="noopener">Escríbenos por WhatsApp al +58 424-832 87 35</a> y te la agendamos en el horario que mejor te quede.</p>
             </details>
             <details class="faq-item">
                 <summary>¿Cuánto cuestan las clases de boxeo?</summary>
@@ -854,8 +873,8 @@
             <h2 class="massive-text footer-title">ÚNETE AL CLUB</h2>
             <p class="body-text footer-lead">Escríbenos por WhatsApp o llámanos: te ayudamos a elegir tu plan y tu horario.</p>
             <div class="footer-actions">
-                <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20las%20clases." target="_blank" rel="noopener" class="btn-brutal"><i data-feather="message-circle" aria-hidden="true"></i> WHATSAPP</a>
-                <a href="tel:+584248328735" class="btn-brutal btn-light"><i data-feather="phone" aria-hidden="true"></i> LLAMAR</a>
+                <a data-cta="pie" href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20las%20clases." target="_blank" rel="noopener" class="btn-brutal"><i data-feather="message-circle" aria-hidden="true"></i> WHATSAPP</a>
+                <a data-cta="pie-llamar" href="tel:+584248328735" class="btn-brutal btn-light"><i data-feather="phone" aria-hidden="true"></i> LLAMAR</a>
             </div>
         </div>
 
@@ -871,8 +890,8 @@
             </div>
             <div class="info-block">
                 <h3>CONTACTO</h3>
-                <a href="https://wa.me/584248328735" target="_blank" rel="noopener">WhatsApp +58 424-832 87 35</a>
-                <a href="tel:+584248328735">Llamar +58 424-832 87 35</a>
+                <a data-cta="contacto" href="https://wa.me/584248328735" target="_blank" rel="noopener">WhatsApp +58 424-832 87 35</a>
+                <a data-cta="contacto-llamar" href="tel:+584248328735">Llamar +58 424-832 87 35</a>
             </div>
             <div class="info-block social">
                 <h3>REDES</h3>
@@ -884,11 +903,11 @@
     <!-- Barra fija de WhatsApp: solo en móvil/tablet, donde la nav no
          tiene botón "Únete". main.js la muestra al pasar el hero y la
          oculta al llegar al pie, que ya tiene sus propios botones. -->
-    <a href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20las%20clases." target="_blank" rel="noopener" class="sticky-cta" id="sticky-cta" tabindex="-1" aria-hidden="true">
+    <a data-cta="barra-movil" href="https://wa.me/584248328735?text=Hola!%20Quiero%20informaci%C3%B3n%20sobre%20las%20clases." target="_blank" rel="noopener" class="sticky-cta" id="sticky-cta" tabindex="-1" aria-hidden="true">
         <i data-feather="message-circle" aria-hidden="true"></i> ESCRÍBENOS POR WHATSAPP
     </a>
 
     <!-- Scripts -->
-    <script src="main.js?v=20261026b"></script>
+    <script src="main.js?v=20261203a"></script>
 </body>
 </html>
